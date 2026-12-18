@@ -1,766 +1,894 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohit Kumar — Independent AI Researcher & Prospective B.Sc. CS / Data Science '27</title>
-  <meta name="description" content="Academic portfolio of Mohit Kumar, Independent AI Researcher and prospective B.Sc. Computer Science / Data Science student (Summer 2027). Featuring IEEE preprints on algorithmic fairness and conformal prediction, plus 11 machine learning, quantitative finance, and full-stack data science projects." />
-  <link rel="canonical" href="https://mohittanvar57-cloud.github.io/" />
-
-  <!-- Open Graph / Social Meta -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mohit Kumar — Independent AI Researcher & Data Science Portfolio" />
-  <meta property="og:description" content="Published IEEE preprints on algorithmic fairness (Zenodo) and conformal prediction, plus 11 applied ML, quantitative finance, and Streamlit applications." />
-  <meta property="og:url" content="https://mohittanvar57-cloud.github.io/" />
-
-  <!-- Structured Data (Schema.org) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mohit Kumar",
-    "url": "https://mohittanvar57-cloud.github.io/",
-    "jobTitle": "Independent AI Researcher",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kurukshetra",
-      "addressRegion": "Haryana",
-      "addressCountry": "IN"
-    },
-    "sameAs": [
-      "https://github.com/mohittanvar57-cloud",
-      "https://doi.org/10.5281/zenodo.25244479",
-      "https://doi.org/10.5281/zenodo.25298652"
-    ]
-  }
-  </script>
-
-  <!-- Fonts & Tailwind CSS -->
+  <title>Mohit Kumar — AI, Data Science & Web Portfolio</title>
+  <meta name="description" content="Portfolio of Mohit Kumar — Prospective B.Sc. Computer Science / Data Science applicant (Summer 2027), independent AI researcher, and developer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            washi: '#FAF7F2',
-            sumi: '#1C1B19',
-            jade: '#3D5A52',
-            vermilion: '#C84B31',
-            sand: '#E5DEC9',
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3ECE2;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --accent: #C84B31;
+      --accent-dark: #A53B24;
+      --accent-soft: #FDEEE9;
+      --border: #E6DDD0;
+      --mono: 'JetBrains Mono', monospace;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(28, 25, 23, 0.04);
+      --shadow-hover: 0 10px 28px rgba(28, 25, 23, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #FAF7F2;
-      color: #1C1B19;
-      background-image: radial-gradient(rgba(61, 90, 82, 0.04) 1px, transparent 0);
-      background-size: 28px 28px;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 85% 12%, rgba(200, 75, 49, 0.08), transparent 36%),
+                        radial-gradient(circle at 10% 30%, rgba(230, 221, 208, 0.55), transparent 40%);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .hanko-seal {
-      border: 1.5px solid #C84B31;
-      color: #C84B31;
-      box-shadow: inset 0 0 0 1px rgba(200, 75, 49, 0.25);
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .ink-fade-bottom {
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
     }
-    .ink-fade-top {
-      mask-image: linear-gradient(to top, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 6px;
+      background: var(--accent-soft);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .pill-status {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+    }
+    .btn-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #FFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+    .btn-gh:hover { background: #332E2B; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .badge-role {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200, 75, 49, 0.35);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+    .badge-loc {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    .hero-bio {
+      max-width: 680px;
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+    .hero-bio strong { color: var(--ink); font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #FFF; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-dark { background: var(--ink); color: #FFF; }
+    .btn-dark:hover { background: #332E2B; }
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--ink-muted); }
+
+    .email-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      margin-bottom: 36px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Section Header */
+    section { padding: 56px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+
+    /* Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #D5C9B8;
+    }
+    .project-card.hidden { display: none; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--bg-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .status {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .project-card h3 {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+    .project-card p {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .project-card p strong { color: var(--ink); }
+    .project-card code {
+      font-family: var(--mono);
+      font-size: 0.8em;
+      background: var(--bg-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tech {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+    .card-actions { display: flex; gap: 6px; }
+    .btn-sm {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--ink); background: var(--bg-soft); }
+    .btn-sm.primary {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+    .btn-sm.primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Education & Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .skill-box h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .skill-box p, .skill-box li {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .skill-box ul { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .skill-box li {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      background: var(--bg-soft);
+      color: var(--ink);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links, .pill-status { display: none; }
+      .hero { padding: 48px 0 36px; }
+      .projects-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#C84B31]/15 selection:text-[#C84B31]">
+<body>
 
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-50 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E5DEC9]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="https://mohittanvar57-cloud.github.io/" class="flex items-center gap-3 group">
-        <span class="hanko-seal font-mono text-xs font-bold px-2 py-1 rounded tracking-widest uppercase bg-[#C84B31]/5 group-hover:bg-[#C84B31] group-hover:text-white transition-colors">
-          MK
-        </span>
-        <span class="font-serif text-2xl font-bold tracking-tight text-[#1C1B19]">Mohit Kumar</span>
+  <header>
+    <div class="container nav">
+      <a href="#overview" class="brand">
+        <span class="brand-badge">MK</span>
+        <span>Mohit Kumar</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A463F]">
-        <a href="#overview" class="hover:text-[#C84B31] transition-colors">Overview</a>
-        <a href="#projects" class="hover:text-[#C84B31] transition-colors">Projects (11)</a>
-        <a href="#research" class="hover:text-[#C84B31] transition-colors">Research (2)</a>
-        <a href="#education" class="hover:text-[#C84B31] transition-colors">Education &amp; Skills</a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#projects">Projects (14)</a>
+        <a href="#research">Research (2)</a>
+        <a href="#skills">Education &amp; Skills</a>
       </nav>
-
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-[#3D5A52] bg-[#3D5A52]/10 px-3 py-1.5 rounded-full">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#3D5A52]"></span>
-          B.Sc. CS / DS '27
-        </span>
-        <a href="https://github.com/mohittanvar57-cloud" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#1C1B19] hover:bg-[#C84B31] text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-          GitHub
-        </a>
+      <div class="nav-right">
+        <span class="pill-status">• B.Sc. CS / DS '27</span>
+        <a href="https://github.com/mohittanvar57-cloud" target="_blank" class="btn-gh">GitHub ↗</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section with Seamless Shan-Shui Misty Mountain Ink-Wash Backdrop -->
-  <section id="overview" class="relative overflow-hidden border-b border-[#E5DEC9]">
-    <!-- Seamless Vector Shan-Shui Landscape -->
-    <div class="pointer-events-none absolute inset-0 z-0 opacity-45 ink-fade-bottom" aria-hidden="true">
-      <svg viewBox="0 0 1440 460" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
-        <defs>
-          <linearGradient id="jadeMist1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3D5A52" stop-opacity="0.32" />
-            <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0" />
-          </linearGradient>
-          <linearGradient id="jadeMist2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5B7B72" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0" />
-          </linearGradient>
-          <radialGradient id="amberSun" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#D97736" stop-opacity="0.35" />
-            <stop offset="70%" stop-color="#D97736" stop-opacity="0.1" />
-            <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <!-- Warm Sun -->
-        <circle cx="1140" cy="115" r="68" fill="url(#amberSun)" />
-        <circle cx="1140" cy="115" r="26" fill="#C84B31" fill-opacity="0.16" />
-        <!-- Distant Peaks -->
-        <path d="M-40 340 Q140 160 310 265 T680 190 T1060 230 T1480 155 L1480 460 L-40 460 Z" fill="url(#jadeMist2)" />
-        <!-- Foreground Peaks -->
-        <path d="M-20 390 Q220 210 440 310 T890 245 T1280 280 L1480 235 L1480 460 L-20 460 Z" fill="url(#jadeMist1)" />
-        <!-- Minimalist Flying Birds -->
-        <path d="M980 120 Q990 112 1000 120 Q1010 112 1020 120" stroke="#1C1B19" stroke-opacity="0.25" stroke-width="1.5" fill="none" />
-        <path d="M1035 142 Q1043 136 1051 142 Q1059 136 1067 142" stroke="#1C1B19" stroke-opacity="0.2" stroke-width="1.3" fill="none" />
-        <!-- Lone Sampan Silhouette -->
-        <path d="M760 378 Q785 385 810 378 L802 383 Q785 387 768 383 Z" fill="#1C1B19" fill-opacity="0.3" />
-        <line x1="782" y1="378" x2="782" y2="368" stroke="#1C1B19" stroke-opacity="0.3" stroke-width="1.5" />
-      </svg>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16">
-      <div class="max-w-3xl">
-        <div class="inline-flex flex-wrap items-center gap-2.5 mb-5">
-          <span class="hanko-seal font-mono text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded bg-white/80">
-            Independent AI Researcher
-          </span>
-          <span class="text-xs font-mono text-[#5C574F] bg-white/80 border border-[#E5DEC9] px-3 py-1 rounded-full">
-            Kurukshetra, Haryana, India · GMT+05:30
-          </span>
-        </div>
-
-        <h1 class="font-serif text-4xl sm:text-6xl font-bold text-[#1C1B19] tracking-tight leading-[1.08] mb-5">
-          Mohit Kumar
-        </h1>
-
-        <p class="text-base sm:text-lg text-[#3A3732] leading-relaxed mb-7">
-          Prospective <strong>B.Sc. Computer Science / Data Science</strong> applicant (<strong>Summer 2027</strong>) and independent researcher focused on <strong>trustworthy machine learning</strong>, <strong>distribution-free uncertainty quantification</strong>, and <strong>quantitative financial anomaly detection</strong>. Author of two published IEEE-formatted preprints archived on Zenodo alongside 11 end-to-end Python, Streamlit, and SQL applications.
-        </p>
-
-        <!-- Primary Action Links & Direct Contact -->
-        <div class="flex flex-wrap items-center gap-3 mb-8">
-          <a href="#research" class="inline-flex items-center gap-2 bg-[#C84B31] hover:bg-[#A93B24] text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-sm transition-colors">
-            Explore Published Papers (2)
-          </a>
-          <a href="#projects" class="inline-flex items-center gap-2 bg-[#1C1B19] hover:bg-[#33312E] text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-sm transition-colors">
-            View All 11 Projects
-          </a>
-          <button onclick="copyText('https://mohittanvar57-cloud.github.io/', this, 'Copy Portfolio URL')" class="inline-flex items-center gap-2 bg-white/90 hover:bg-white border border-[#DCD4C4] text-[#1C1B19] text-xs font-mono px-4 py-3 rounded-xl transition-colors">
-            Copy Portfolio URL
-          </button>
-          <button onclick="copyText('mohittanvar57@gmail.com', this, 'mohittanvar57@gmail.com')" class="inline-flex items-center gap-2 bg-white/90 hover:bg-white border border-[#DCD4C4] text-[#1C1B19] text-xs font-mono px-4 py-3 rounded-xl transition-colors">
-            mohittanvar57@gmail.com
-          </button>
-        </div>
-
-        <!-- 4 Credential & Highlight Pills -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <a href="https://mohittanvar57-cloud.github.io/" class="bg-white/85 backdrop-blur-sm border border-[#E5DEC9] rounded-xl p-3.5 hover:border-[#3D5A52] transition-colors">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-[#6B665E]">Official Portfolio</div>
-            <div class="text-sm font-semibold text-[#1C1B19] mt-0.5 truncate">mohittanvar57-cloud.github.io</div>
-          </a>
-          <a href="#research" class="bg-white/85 backdrop-blur-sm border border-[#E5DEC9] rounded-xl p-3.5 hover:border-[#C84B31] transition-colors">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-[#C84B31]">Zenodo Preprints</div>
-            <div class="text-sm font-semibold text-[#1C1B19] mt-0.5">2 Published DOIs (2026)</div>
-          </a>
-          <div class="bg-white/85 backdrop-blur-sm border border-[#E5DEC9] rounded-xl p-3.5">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-[#6B665E]">IIT Madras (CODE)</div>
-            <div class="text-sm font-semibold text-[#1C1B19] mt-0.5">Data Science &amp; AI Certified</div>
-          </div>
-          <div class="bg-white/85 backdrop-blur-sm border border-[#E5DEC9] rounded-xl p-3.5">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-[#6B665E]">English &amp; Academics</div>
-            <div class="text-sm font-semibold text-[#1C1B19] mt-0.5">IELTS 7.0 (C1) · Class X 93%</div>
-          </div>
-        </div>
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="overview" class="hero">
+      <div class="hero-meta">
+        <span class="badge-role">Independent AI Researcher</span>
+        <span class="badge-loc">Kurukshetra, Haryana, India · GMT+05:30</span>
       </div>
-    </div>
-  </section>
+      <h1>Mohit Kumar</h1>
+      <p class="hero-bio">
+        Prospective <strong>B.Sc. Computer Science / Data Science</strong> applicant (Summer 2027) and
+        independent researcher focused on <strong>trustworthy machine learning</strong>,
+        <strong>survival &amp; clinical modeling</strong>, and <strong>quantitative anomaly detection</strong>.
+        Author of two published IEEE-formatted preprints archived on Zenodo alongside
+        <strong>14 end-to-end Python, Streamlit, SQL, and Web AI applications</strong>.
+      </p>
 
-  <!-- Projects Section (All 11 Projects with Interactive Filtering) -->
-  <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-[#E5DEC9]">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-[#C84B31] font-semibold">Portfolio Archive</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19] mt-1">
-          Research, AI Systems &amp; Web Applications
-        </h2>
+      <div class="hero-actions">
+        <a href="#research" class="btn btn-accent">Explore Published Papers (2)</a>
+        <a href="#projects" class="btn btn-dark">View All 14 Projects</a>
+        <button id="copyUrlBtn" class="btn btn-outline" type="button">Copy Portfolio URL</button>
       </div>
 
-      <!-- Category Filter Buttons -->
-      <div class="flex flex-wrap gap-2" id="project-filters">
-        <button data-filter="all" class="filter-btn active bg-[#1C1B19] text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
-          All (11)
-        </button>
-        <button data-filter="ai" class="filter-btn bg-white border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
-          AI, ML &amp; Quantitative (5)
-        </button>
-        <button data-filter="apps" class="filter-btn bg-white border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
-          Live Web Apps &amp; Portals (5)
-        </button>
-        <button data-filter="games" class="filter-btn bg-white border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
-          Algorithms &amp; Games (1)
-        </button>
+      <a href="mailto:mohittanvar57@gmail.com" class="email-chip">mohittanvar57@gmail.com</a>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Official Portfolio</div>
+          <div class="stat-value">mohittanvar57-cloud.github.io</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Zenodo Preprints</div>
+          <div class="stat-value">2 Published DOIs (2026)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">IIT Madras (CODE)</div>
+          <div class="stat-value">Data Science &amp; AI Certified</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">English &amp; Academics</div>
+          <div class="stat-value">IELTS 7.0 (C1) · Class X 93%</div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
-
-      <!-- Project 1: Global Study & Visa File Assessment Portal -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="apps">
+    <!-- Portfolio Archive -->
+    <section id="projects">
+      <div class="section-head">
         <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">Zero-Backend Web Portal</span>
-            <span class="text-[#3D5A52] font-semibold">● Live App</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            Global Study &amp; Visa File Assessment Portal
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Comprehensive international student and immigration file evaluation portal assessing applicant eligibility across <strong>10 global destinations</strong> (Canada, USA, UK, Australia, Germany, Ireland, New Zealand, Schengen/Europe, UAE, and Singapore).
-          </p>
+          <div class="eyebrow">Portfolio Archive</div>
+          <h2>Research, AI Systems &amp; Web Applications</h2>
         </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">HTML5 · JavaScript · GitHub Pages</span>
-          <div class="flex items-center gap-2">
-            <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-[#1C1B19] hover:bg-[#3D5A52] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-              Live Portal
-            </a>
-            <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/08-global-file-assessment-portal" target="_blank" rel="noopener" aria-label="Source Code" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 2: Canada Academic & IRCC International Student News Portal -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="apps">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">Automated ETL &amp; CI/CD Pipeline</span>
-            <span class="text-[#3D5A52] font-semibold">● Live Feed</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            Canada Academic &amp; IRCC International Student News Portal
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Automated zero-cost editorial aggregator tracking Canadian university admissions, IRCC study permit caps, PAL/TAL updates, and PGWP rules via a <strong>Python RSS ETL scraper</strong> (<code class="text-xs bg-[#F4EFE6] px-1 py-0.5 rounded">fetch_news.py</code>) triggered every 6 hours by <strong>GitHub Actions</strong>.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">Python · XML/RSS · GitHub Actions</span>
-          <div class="flex items-center gap-2">
-            <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/07-canada-student-news-portal/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-[#1C1B19] hover:bg-[#3D5A52] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-              Live Portal
-            </a>
-            <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/07-canada-student-news-portal" target="_blank" rel="noopener" aria-label="Source Code" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 3: Real-Time Stock & Crypto Anomaly Detector -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="ai">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">Quantitative ML &amp; Time-Series</span>
-            <span class="text-[#3D5A52] font-semibold">● Streamlit App</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            Real-Time Stock &amp; Crypto Anomaly Detector
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Ingests live OHLCV feeds via <code class="text-xs bg-[#F4EFE6] px-1 py-0.5 rounded">yfinance</code> for US equities (<code class="text-xs">NVDA</code>, <code class="text-xs">AAPL</code>), Indian markets (<code class="text-xs">^NSEI</code>, <code class="text-xs">RELIANCE.NS</code>), and crypto (<code class="text-xs">BTC-USD</code>), applying Bollinger Bands, return Z-scores, and unsupervised <strong>IsolationForest</strong> to flag price/volume shocks on interactive Plotly candlesticks.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">yfinance · IsolationForest · Plotly</span>
-          <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/06-market-anomaly-detector" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-            View Code
-          </a>
-        </div>
-      </article>
-
-      <!-- Project 4: AI Pathfinding Maze Runner & RUN ON Arcade Game -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="games">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">Graph Search &amp; Game AI</span>
-            <span class="text-[#3D5A52] font-semibold">● Playable Demo</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            AI Pathfinding Maze Runner &amp; RUN ON Game
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Interactive Pac-Man-style arcade game and Python DSA benchmark demonstrating real-time <strong>A* Search</strong> (Manhattan heuristic), <strong>Breadth-First Search (BFS)</strong>, and <strong>Predictive Vector Ambush</strong> enemy agents with a live search-tree overlay.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">Python · A* / BFS · HTML5 Canvas</span>
-          <div class="flex items-center gap-2">
-            <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/05-ai-pathfinding-maze-runner/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-[#1C1B19] hover:bg-[#3D5A52] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-              Play Live
-            </a>
-            <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/05-ai-pathfinding-maze-runner" target="_blank" rel="noopener" aria-label="Source Code" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 5: Top-5 Country University & Visa Eligibility Finder -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="apps">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">Streamlit Decision Engine</span>
-            <span class="text-[#3D5A52] font-semibold">● Live App</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            Top-5 Country University &amp; Visa Eligibility Finder
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Interactive Python and Streamlit app comparing undergraduate CS/AI pathways across <strong>Canada, USA, UK, Australia, and New Zealand</strong> with automated Class XII/IELTS eligibility checks, pathway routing, and INR Lakhs cost breakdown visualizations.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">Python 3.13 · Streamlit · Pandas</span>
-          <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/04-five-country-university-finder" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-            View Code
-          </a>
-        </div>
-      </article>
-
-      <!-- Project 6: Global CS Admission & Visa Eligibility Simulator -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="apps">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">ML Admission Simulator</span>
-            <span class="text-[#3D5A52] font-semibold">● Live App</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            Global CS Admission &amp; Visa Eligibility Simulator
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Built with Streamlit, <code class="text-xs bg-[#F4EFE6] px-1 py-0.5 rounded">scikit-learn</code>, and Matplotlib to predict undergraduate Computer Science admission tracks via a Random Forest classifier while comparing <strong>Canada IRCC GIC</strong> vs. <strong>UK UKVI</strong> 2026 financial requirements.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">Streamlit · RandomForest · Matplotlib</span>
-          <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/03-interactive-admission-app" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-            View Code
-          </a>
-        </div>
-      </article>
-
-      <!-- Project 7: Undergraduate Admission & Pathway ML Classifier -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="ai">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">Supervised ML Pipeline</span>
-            <span class="text-[#6B665E]">Python · scikit-learn</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            Undergraduate Admission &amp; Pathway ML Classifier
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Trained a supervised <code class="text-xs bg-[#F4EFE6] px-1 py-0.5 rounded">RandomForestClassifier</code> pipeline to predict optimal undergraduate Computer Science admission tracks from academic grades and English language features, exporting high-resolution feature-importance charts to interpret model decision weights.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">Python · scikit-learn · Pandas · Matplotlib</span>
-          <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/02-admission-ml-predictor" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-            View Code
-          </a>
-        </div>
-      </article>
-
-      <!-- Project 8: University Cost & Math Pathway Analyzer -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="ai">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">SQL &amp; Financial Analytics</span>
-            <span class="text-[#6B665E]">SQLite · Pandas</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            University Cost &amp; Math Pathway Analyzer
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Designed a relational SQLite database and Pandas analytics pipeline comparing first-year tuition, GIC living requirements, and math-upgrading pathways across Canadian universities, exporting automated CSV summary reports and comparative cost visualizations.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">Python · SQLite · Pandas · Matplotlib</span>
-          <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/01-university-cost-analyzer" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-            View Code
-          </a>
-        </div>
-      </article>
-
-      <!-- Project 9: First IEEE Research Preprint (Algorithmic Fairness) -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="ai">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">IEEE Research Preprint</span>
-            <span class="text-[#C84B31] font-semibold">Zenodo DOI</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            The Illusion of Blindness: Automated Bias Mitigation Benchmark
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Evaluated a 4-stage automated fairness pipeline across Logistic Regression, Random Forest, and XGBoost on UCI Adult Income (<em>N</em> = 48,842). Post-processing threshold optimization on XGBoost achieved <strong>0.9791 Disparate Impact Ratio</strong> and <strong>84.96% accuracy in 0.44s</strong> (65&times; faster than in-processing).
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">Fairlearn · XGBoost · IEEE LaTeX</span>
-          <div class="flex items-center gap-2">
-            <a href="https://doi.org/10.5281/zenodo.25244479" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-[#1C1B19] hover:bg-[#C84B31] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-              Zenodo DOI
-            </a>
-            <a href="https://github.com/mohittanvar57-cloud/automated-fairness-pipeline-benchmark" target="_blank" rel="noopener" aria-label="GitHub Repository" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 10: Second IEEE Research Preprint (Split Conformal Prediction) -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="ai">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">IEEE Research Preprint</span>
-            <span class="text-[#C84B31] font-semibold">Zenodo DOI</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            When Should an Automated Admissions Classifier Abstain?
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Benchmarked Split Conformal Prediction (<code class="text-xs bg-[#F4EFE6] px-1 py-0.5 rounded">MAPIE</code>) across Logistic Regression, Random Forest, and XGBoost on international CS admissions data (<em>N</em> = 3,000). Abstaining on borderline multi-track sets raised XGBoost singleton accuracy from <strong>81.07%</strong> to <strong>94.36%</strong> (LAC) and <strong>99.15%</strong> (APS).
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">MAPIE · XGBoost · IEEE LaTeX</span>
-          <div class="flex items-center gap-2">
-            <a href="https://doi.org/10.5281/zenodo.25298652" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-[#1C1B19] hover:bg-[#C84B31] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-              Zenodo DOI
-            </a>
-            <a href="https://github.com/mohittanvar57-cloud/conformal-admissions-uncertainty-benchmark" target="_blank" rel="noopener" aria-label="GitHub Repository" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 11: Personal Academic & Researcher Portfolio Website -->
-      <article class="project-card bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between md:col-span-2" data-category="apps">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono tracking-wider uppercase mb-3">
-            <span class="text-[#6B665E]">Personal Website</span>
-            <span class="text-[#3D5A52] font-semibold">● GitHub Pages</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-[#1C1B19] leading-snug mb-3">
-            Personal Academic &amp; Researcher Portfolio Website
-          </h3>
-          <p class="text-sm text-[#4A463F] leading-relaxed mb-5">
-            Responsive single-file static portfolio designed with semantic HTML5, Tailwind CSS, custom vector sumi-e ink-wash landscapes, interactive project filtering, and one-click academic citation tools hosted on <code class="text-xs bg-[#F4EFE6] px-1 py-0.5 rounded">mohittanvar57-cloud.github.io</code>.
-          </p>
-        </div>
-        <div class="pt-4 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-          <span class="text-xs font-mono text-[#6B665E]">HTML5 · Tailwind CSS · Vanilla JS</span>
-          <div class="flex items-center gap-2">
-            <a href="https://mohittanvar57-cloud.github.io/" class="inline-flex items-center gap-1.5 bg-[#1C1B19] hover:bg-[#3D5A52] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
-              Live Site
-            </a>
-            <a href="https://github.com/mohittanvar57-cloud/mohittanvar57-cloud.github.io" target="_blank" rel="noopener" aria-label="GitHub Repository" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#DCD4C4] text-[#1C1B19] hover:border-[#1C1B19] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- Research Publications Section with Cherry Blossom Sumi-e Accent -->
-  <section id="research" class="relative overflow-hidden border-b border-[#E5DEC9]">
-    <!-- Subtle Sumi-e Branch & Blossom Backdrop -->
-    <div class="pointer-events-none absolute top-0 right-0 w-96 h-96 opacity-35" aria-hidden="true">
-      <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-        <path d="M360 20 Q260 65 195 140 T95 230" stroke="#1C1B19" stroke-opacity="0.35" stroke-width="3.5" stroke-linecap="round" />
-        <path d="M235 102 Q185 95 145 118" stroke="#1C1B19" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" />
-        <circle cx="195" cy="140" r="7" fill="#C84B31" fill-opacity="0.38" />
-        <circle cx="145" cy="118" r="6" fill="#C84B31" fill-opacity="0.32" />
-        <circle cx="120" cy="205" r="8" fill="#C84B31" fill-opacity="0.28" />
-        <circle cx="265" cy="72" r="5" fill="#C84B31" fill-opacity="0.35" />
-      </svg>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="mb-10">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#C84B31] font-semibold">Independent Publications</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19] mt-1">
-          Published IEEE Research Preprints
-        </h2>
-      </div>
-
-      <!-- Paper 1: Algorithmic Fairness -->
-      <div class="bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#C84B31] font-semibold">
-            <span class="w-2 h-2 rounded-full bg-[#C84B31]"></span>
-            Published Preprint · December 2026
-          </span>
-          <span class="text-xs font-mono bg-[#F4EFE6] text-[#1C1B19] px-3 py-1 rounded-full border border-[#E5DEC9]">
-            DOI: 10.5281/zenodo.25244479
-          </span>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-[#1C1B19] mb-2">
-          The Illusion of Blindness: Why Hiding Gender Doesn't Make AI Fair—and How to Fix It in Under a Second
-        </h3>
-        <p class="text-sm text-[#6B665E] mb-4">
-          <strong>Mohit Kumar</strong> · Independent Researcher, Kurukshetra, India
-        </p>
-        <p class="text-sm text-[#3A3732] leading-relaxed mb-6">
-          Demonstrates on the UCI Adult Income dataset (<em>N</em> = 48,842) that removing gender ("fairness through unawareness") leaves severe proxy discrimination intact (Disparate Impact Ratio = 0.3127). Benchmarks a 4-stage Fairlearn &amp; XGBoost mitigation pipeline, proving post-processing ThresholdOptimizer achieves <strong>0.9791 Disparate Impact Ratio</strong> and <strong>84.96% accuracy in 0.44 seconds</strong>—65&times; faster than ExponentiatedGradient in-processing.
-        </p>
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="https://doi.org/10.5281/zenodo.25244479" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#C84B31] hover:bg-[#A93B24] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors">
-            Read Preprint on Zenodo
-          </a>
-          <a href="https://github.com/mohittanvar57-cloud/automated-fairness-pipeline-benchmark" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#1C1B19] hover:bg-[#33312E] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors">
-            View Benchmark Code
-          </a>
-          <button onclick="copyText('Kumar, M. (2026). The Illusion of Blindness: Why Hiding Gender Doesn\'t Make AI Fair—and How to Fix It in Under a Second. Zenodo. https://doi.org/10.5281/zenodo.25244479', this, 'Copy APA Citation')" class="text-xs font-mono border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] px-3.5 py-2.5 rounded-lg transition-colors">
-            Copy APA Citation
-          </button>
-          <button onclick="copyText('@misc{kumar2026illusion,\n  author = {Kumar, Mohit},\n  title = {The Illusion of Blindness: Why Hiding Gender Doesn\'t Make AI Fair—and How to Fix It in Under a Second},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.25244479}\n}', this, 'Copy BibTeX')" class="text-xs font-mono border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] px-3.5 py-2.5 rounded-lg transition-colors">
-            Copy BibTeX
-          </button>
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">All (14)</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI, ML &amp; Quant (6)</button>
+          <button class="filter-btn" data-filter="web" type="button">Live Web Apps (6)</button>
+          <button class="filter-btn" data-filter="research" type="button">Research (2)</button>
         </div>
       </div>
 
-      <!-- Paper 2: Split Conformal Prediction -->
-      <div class="mt-8 bg-white/90 backdrop-blur-sm border border-[#E5DEC9] rounded-2xl p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#C84B31] font-semibold">
-            <span class="w-2 h-2 rounded-full bg-[#C84B31]"></span>
-            Published Preprint · December 2026
-          </span>
-          <span class="text-xs font-mono bg-[#F4EFE6] text-[#1C1B19] px-3 py-1 rounded-full border border-[#E5DEC9]">
-            DOI: 10.5281/zenodo.25298652
-          </span>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-[#1C1B19] mb-2">
-          When Should an Automated Admissions Classifier Abstain? Distribution-Free Uncertainty Quantification via Split Conformal Prediction
-        </h3>
-        <p class="text-sm text-[#6B665E] mb-4">
-          <strong>Mohit Kumar</strong> · Independent Researcher, Kurukshetra, India
-        </p>
-        <p class="text-sm text-[#3A3732] leading-relaxed mb-6">
-          Evaluates Split Conformal Prediction (LAC and APS conformity scores) across Logistic Regression, Random Forest, and XGBoost on an international CS admissions routing dataset (<em>N</em> = 3,000). Satisfies 90.67%–92.67% empirical coverage at 1 &minus; &alpha; = 0.90, boosts singleton accuracy from 81.07% up to <strong>94.36% (LAC)</strong> and <strong>99.15% (APS)</strong> via selective abstention, and quantifies coverage degradation under 2027 borderline cutoff shifts.
-        </p>
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="https://doi.org/10.5281/zenodo.25298652" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#C84B31] hover:bg-[#A93B24] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors">
-            Read Preprint on Zenodo
-          </a>
-          <a href="https://github.com/mohittanvar57-cloud/conformal-admissions-uncertainty-benchmark" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#1C1B19] hover:bg-[#33312E] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors">
-            View Benchmark Code
-          </a>
-          <button onclick="copyText('Kumar, M. (2026). When Should an Automated Admissions Classifier Abstain? Distribution-Free Uncertainty Quantification via Split Conformal Prediction. Zenodo. https://doi.org/10.5281/zenodo.25298652', this, 'Copy APA Citation')" class="text-xs font-mono border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] px-3.5 py-2.5 rounded-lg transition-colors">
-            Copy APA Citation
-          </button>
-          <button onclick="copyText('@misc{kumar2026conformal,\n  author = {Kumar, Mohit},\n  title = {When Should an Automated Admissions Classifier Abstain? Distribution-Free Uncertainty Quantification via Split Conformal Prediction},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.25298652}\n}', this, 'Copy BibTeX')" class="text-xs font-mono border border-[#DCD4C4] hover:border-[#1C1B19] text-[#1C1B19] px-3.5 py-2.5 rounded-lg transition-colors">
-            Copy BibTeX
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="projects-grid">
 
-  <!-- Education & Categorized Technical Skills -->
-  <section id="education" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <!-- Left: Academic Background -->
-      <div class="lg:col-span-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#3D5A52] font-semibold">Academic Record</span>
-        <h2 class="font-serif text-3xl font-bold text-[#1C1B19] mt-1 mb-6">Education &amp; Credentials</h2>
-
-        <div class="space-y-4">
-          <div class="bg-white/90 border border-[#E5DEC9] rounded-2xl p-5">
-            <div class="text-xs font-mono text-[#C84B31] font-semibold">Target Intake: Summer 2027</div>
-            <div class="font-serif text-xl font-bold text-[#1C1B19] mt-1">B.Sc. Computer Science / Data Science</div>
-            <p class="text-xs text-[#5C574F] mt-1">International Undergraduate Applicant · Focus on Machine Learning, Statistical Inference &amp; Software Engineering</p>
+        <!-- 1. Novartis Breast Cancer PFS (NEW #11) -->
+        <article class="project-card" data-category="ai">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Kaggle Survival ML</span>
+              <span class="status">• 0.70 Public LB</span>
+            </div>
+            <h3>Novartis Breast Cancer Progression Prediction (PFS)</h3>
+            <p>
+              End-to-end survival analysis pipeline predicting Progression-Free Survival from Day 0–99 clinical
+              records across observational and trial cohorts. Improved Domain-Stratified Harrell's C-index
+              from <strong>0.570 OOF (0.67 LB)</strong> to <strong>0.616 OOF (0.70 Public LB)</strong> using
+              multi-seed XGBoost <code>survival:cox</code>, PriorMED response signals, and longitudinal slope features.
+            </p>
           </div>
-
-          <div class="bg-white/90 border border-[#E5DEC9] rounded-2xl p-5">
-            <div class="text-xs font-mono text-[#3D5A52] font-semibold">Certification</div>
-            <div class="font-serif text-lg font-bold text-[#1C1B19] mt-1">IIT Madras (CODE) — Data Science &amp; AI</div>
-            <p class="text-xs text-[#5C574F] mt-1">Applied Python programming, statistical modeling, supervised/unsupervised ML, and data pipelines.</p>
-          </div>
-
-          <div class="bg-white/90 border border-[#E5DEC9] rounded-2xl p-5">
-            <div class="text-xs font-mono text-[#6B665E] font-semibold">Secondary &amp; Language Proficiency</div>
-            <ul class="text-sm text-[#3A3732] mt-2 space-y-1.5">
-              <li><strong>IELTS Academic:</strong> Band 7.0 Overall (CEFR Level C1)</li>
-              <li><strong>CBSE Class X:</strong> 93.0% Aggregate</li>
-              <li><strong>CBSE Class XII:</strong> 67.8% Aggregate</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Technical Stack -->
-      <div class="lg:col-span-7">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#3D5A52] font-semibold">Engineering Stack</span>
-        <h2 class="font-serif text-3xl font-bold text-[#1C1B19] mt-1 mb-6">Technical Skills &amp; Tooling</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-white/90 border border-[#E5DEC9] rounded-2xl p-5">
-            <h3 class="font-mono text-xs uppercase tracking-wider text-[#C84B31] font-semibold mb-3">Machine Learning &amp; UQ</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">scikit-learn</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">XGBoost</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">MAPIE (Conformal)</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Fairlearn</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">IsolationForest</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Random Forest</span>
+          <div class="card-footer">
+            <span class="tech">Python · XGBoost Cox · Survival ML</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio/tree/main/11-novartis-breast-cancer-pfs" target="_blank" class="btn-sm primary">View Code</a>
+              <a href="https://www.kaggle.com/competitions/novartis-breastcancer/" target="_blank" class="btn-sm">Kaggle</a>
             </div>
           </div>
+        </article>
 
-          <div class="bg-white/90 border border-[#E5DEC9] rounded-2xl p-5">
-            <h3 class="font-mono text-xs uppercase tracking-wider text-[#3D5A52] font-semibold mb-3">Data, Finance &amp; Visualization</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Python 3.13</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Pandas &amp; NumPy</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">SQL &amp; SQLite</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">yfinance</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Plotly &amp; Matplotlib</span>
+        <!-- 2. Hybrid AI Pathway Advisor (NEW #10) -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Cloudflare + Groq AI</span>
+              <span class="status">• Live App</span>
+            </div>
+            <h3>AI Study &amp; Canada Visa Pathway Advisor</h3>
+            <p>
+              Dual-mode advisor combining a deterministic rule-based bot with a live AI chat interface
+              powered by a <strong>Cloudflare Worker proxy</strong>, <strong>Groq API</strong>,
+              <code>Marked.js</code>, and <code>DOMPurify</code> for clean table &amp; markdown rendering.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Cloudflare · Groq · JS</span>
+            <div class="card-actions">
+              <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/10-ai-pathway-advisor/chat.html" target="_blank" class="btn-sm primary">Live AI Chat</a>
             </div>
           </div>
+        </article>
 
-          <div class="bg-white/90 border border-[#E5DEC9] rounded-2xl p-5">
-            <h3 class="font-mono text-xs uppercase tracking-wider text-[#1C1B19] font-semibold mb-3">Web Apps, ETL &amp; Automation</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Streamlit</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">GitHub Actions (CI/CD)</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">RSS / XML ETL</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">HTML5 &amp; Tailwind CSS</span>
+        <!-- 3. PGWP & CIP Eligibility Checker (NEW #09) -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Data Lookup Web App</span>
+              <span class="status">• Live App</span>
+            </div>
+            <h3>Canada PGWP &amp; CIP Eligibility Checker</h3>
+            <p>
+              Fast client-side search tool checking 2026 IRCC non-degree PGWP eligibility against the
+              frozen <strong>1,107-code 6-digit CIP list</strong> with CLB language benchmarks and
+              living-expense guidance.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">JavaScript · JSON · IRCC 2026</span>
+            <div class="card-actions">
+              <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/09-pgwp-cip-eligibility-checker/" target="_blank" class="btn-sm primary">Live Portal</a>
             </div>
           </div>
+        </article>
 
-          <div class="bg-white/90 border border-[#E5DEC9] rounded-2xl p-5">
-            <h3 class="font-mono text-xs uppercase tracking-wider text-[#1C1B19] font-semibold mb-3">Algorithms &amp; Scientific Writing</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">A* &amp; BFS Graph Search</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">IEEE LaTeX</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Google Colab</span>
-              <span class="text-xs font-mono bg-[#FAF7F2] border border-[#E5DEC9] px-2.5 py-1 rounded">Git &amp; Zenodo DOI</span>
+        <!-- 4. Global Study & Visa File Assessment Portal (#08) -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Zero-Backend Web Portal</span>
+              <span class="status">• Live App</span>
+            </div>
+            <h3>Global Study &amp; Visa File Assessment Portal</h3>
+            <p>
+              Comprehensive international student and immigration file evaluation portal assessing applicant
+              eligibility across <strong>10 global destinations</strong> (Canada, USA, UK, Australia, Germany,
+              Ireland, New Zealand, Schengen/Europe, UAE, and Singapore).
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">HTML5 · JS · GitHub Pages</span>
+            <div class="card-actions">
+              <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/" target="_blank" class="btn-sm primary">Live Portal</a>
             </div>
           </div>
+        </article>
+
+        <!-- 5. Canada Academic & IRCC News Portal -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Automated ETL &amp; CI/CD</span>
+              <span class="status">• Live Feed</span>
+            </div>
+            <h3>Canada Academic &amp; IRCC Student News Portal</h3>
+            <p>
+              Automated zero-cost editorial aggregator tracking Canadian university admissions, IRCC study
+              permit caps, PAL/TAL updates, and PGWP rules via a Python RSS ETL scraper triggered every
+              6 hours by <strong>GitHub Actions</strong>.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Python · RSS · GitHub Actions</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank" class="btn-sm primary">View Repo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Real-Time Stock & Crypto Anomaly Detector -->
+        <article class="project-card" data-category="ai">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Quantitative ML &amp; Time Series</span>
+              <span class="status">• Streamlit App</span>
+            </div>
+            <h3>Real-Time Stock &amp; Crypto Anomaly Detector</h3>
+            <p>
+              Ingests live OHLCV feeds via <code>yfinance</code> for US equities, Indian markets, and crypto,
+              applying Bollinger Bands, return Z-scores, and unsupervised <code>IsolationForest</code> to flag
+              price/volume shocks on interactive Plotly candlesticks.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">yfinance · IsolationForest · Plotly</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank" class="btn-sm">View Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. AI Pathfinding Maze Runner -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Graph Search &amp; Game AI</span>
+              <span class="status">• Playable Demo</span>
+            </div>
+            <h3>AI Pathfinding Maze Runner &amp; RUN ON Game</h3>
+            <p>
+              Interactive Pac-Man-style arcade game and DSA benchmark demonstrating real-time
+              <strong>A* Search</strong>, <strong>Breadth-First Search (BFS)</strong>, and predictive
+              vector ambush enemy agents with a live search-tree overlay.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Python · A* / BFS · HTML5 Canvas</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank" class="btn-sm primary">Play Live</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Top-5 Country University & Visa Eligibility Finder -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Streamlit Decision Engine</span>
+              <span class="status">• Live App</span>
+            </div>
+            <h3>Top-5 Country University &amp; Visa Eligibility Finder</h3>
+            <p>
+              Interactive Python and Streamlit app comparing undergraduate CS/AI pathways across
+              <strong>Canada, USA, UK, Australia, and New Zealand</strong> with automated Class XII/IELTS
+              eligibility checks and INR Lakhs cost breakdowns.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Python 3.13 · Streamlit · Pandas</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank" class="btn-sm">View Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Global CS Admission & Visa Eligibility Simulator -->
+        <article class="project-card" data-category="ai">
+          <div>
+            <div class="card-meta">
+              <span class="tag">ML Admission Simulator</span>
+              <span class="status">• Live App</span>
+            </div>
+            <h3>Global CS Admission &amp; Visa Eligibility Simulator</h3>
+            <p>
+              Built with Streamlit, <code>scikit-learn</code>, and Matplotlib to predict undergraduate Computer
+              Science admission tracks via a Random Forest classifier while comparing Canada IRCC GIC vs.
+              UK UKVI 2026 financial requirements.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Streamlit · RandomForest · Matplotlib</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank" class="btn-sm">View Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Undergraduate Admission & Pathway ML Classifier -->
+        <article class="project-card" data-category="ai">
+          <div>
+            <div class="card-meta">
+              <span class="tag">Supervised ML Pipeline</span>
+              <span class="status">• scikit-learn</span>
+            </div>
+            <h3>Undergraduate Admission &amp; Pathway ML Classifier</h3>
+            <p>
+              Trained a supervised <code>RandomForestClassifier</code> pipeline to predict optimal
+              undergraduate Computer Science admission tracks from academic grades and English language
+              features, exporting feature-importance charts.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Python · scikit-learn · Pandas</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank" class="btn-sm">View Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11. University Cost & Math Pathway Analyzer -->
+        <article class="project-card" data-category="ai">
+          <div>
+            <div class="card-meta">
+              <span class="tag">SQL &amp; Financial Analytics</span>
+              <span class="status">• SQLite</span>
+            </div>
+            <h3>University Cost &amp; Math Pathway Analyzer</h3>
+            <p>
+              Designed a relational SQLite database and Pandas analytics pipeline comparing first-year
+              tuition, GIC living requirements, and math-upgrading pathways across Canadian universities,
+              exporting automated CSV reports and visualizations.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Python · SQLite · Pandas</span>
+            <div class="card-actions">
+              <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank" class="btn-sm">View Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12. Zenodo Preprint 1 -->
+        <article id="research" class="project-card" data-category="research">
+          <div>
+            <div class="card-meta">
+              <span class="tag">IEEE Research Preprint</span>
+              <span class="status">• Zenodo DOI</span>
+            </div>
+            <h3>Trustworthy ML &amp; Uncertainty Quantification Preprint I</h3>
+            <p>
+              IEEE-formatted independent research preprint archived on Zenodo (2026) exploring
+              distribution-free uncertainty quantification and reliable evaluation in machine learning pipelines.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Zenodo · IEEE Format · 2026</span>
+            <div class="card-actions">
+              <a href="https://zenodo.org/" target="_blank" class="btn-sm primary">View DOI</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13. Zenodo Preprint 2 -->
+        <article class="project-card" data-category="research">
+          <div>
+            <div class="card-meta">
+              <span class="tag">IEEE Research Preprint</span>
+              <span class="status">• Zenodo DOI</span>
+            </div>
+            <h3>Quantitative Financial Anomaly Detection Preprint II</h3>
+            <p>
+              IEEE-formatted independent research preprint archived on Zenodo (2026) analyzing robust
+              anomaly detection across volatile financial time series.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech">Zenodo · IEEE Format · 2026</span>
+            <div class="card-actions">
+              <a href="https://zenodo.org/" target="_blank" class="btn-sm primary">View DOI</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Education & Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Background</div>
+          <h2>Education &amp; Technical Stack</h2>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Seamless Pagoda & Misty Valley Footer -->
-  <footer class="relative overflow-hidden border-t border-[#E5DEC9] pt-16 pb-12">
-    <div class="pointer-events-none absolute inset-0 z-0 opacity-40 ink-fade-top" aria-hidden="true">
-      <svg viewBox="0 0 1440 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
-        <path d="M0 220 Q280 110 560 185 T1120 135 L1440 165 L1440 280 L0 280 Z" fill="#3D5A52" fill-opacity="0.18" />
-        <path d="M0 250 Q420 165 820 215 T1440 180 L1440 280 L0 280 Z" fill="#1C1B19" fill-opacity="0.12" />
-        <!-- Minimalist Tiered Pagoda Silhouette -->
-        <g transform="translate(1160, 118)" fill="#1C1B19" fill-opacity="0.32">
-          <rect x="22" y="18" width="16" height="44" />
-          <path d="M12 22 L30 12 L48 22 Z" />
-          <path d="M15 34 L30 25 L45 34 Z" />
-          <path d="M18 46 L30 38 L42 46 Z" />
-          <line x1="30" y1="4" x2="30" y2="12" stroke="#1C1B19" stroke-opacity="0.35" stroke-width="1.5" />
-        </g>
-      </svg>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="hanko-seal font-mono text-xs font-bold px-2.5 py-1 rounded bg-white/80">MK · 2026</span>
-        <span class="text-xs text-[#4A463F]">
-          Mohit Kumar · Independent AI Researcher · <a href="https://mohittanvar57-cloud.github.io/" class="underline hover:text-[#C84B31]">mohittanvar57-cloud.github.io</a>
-        </span>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Academic Profile</h3>
+          <p>
+            Prospective B.Sc. Computer Science / Data Science applicant (Summer 2027).
+            IIT Madras (CODE) Data Science &amp; AI Certified · IELTS 7.0 (C1) · Class X 93%.
+          </p>
+        </div>
+        <div class="skill-box">
+          <h3>ML &amp; Data Science</h3>
+          <ul>
+            <li>Python</li>
+            <li>XGBoost</li>
+            <li>CatBoost</li>
+            <li>LightGBM</li>
+            <li>scikit-learn</li>
+            <li>Survival Analysis</li>
+            <li>Pandas / NumPy</li>
+            <li>SQL / SQLite</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Web, Cloud &amp; AI Apps</h3>
+          <ul>
+            <li>HTML5 / CSS3</li>
+            <li>JavaScript</li>
+            <li>Streamlit</li>
+            <li>Cloudflare Workers</li>
+            <li>Groq API</li>
+            <li>GitHub Actions</li>
+          </ul>
+        </div>
       </div>
-      <div class="flex items-center gap-4 text-xs font-mono text-[#5C574F]">
-        <a href="https://github.com/mohittanvar57-cloud" target="_blank" rel="noopener" class="hover:text-[#1C1B19]">GitHub</a>
-        <span>·</span>
-        <a href="https://doi.org/10.5281/zenodo.25244479" target="_blank" rel="noopener" class="hover:text-[#C84B31]">DOI 1</a>
-        <span>·</span>
-        <a href="https://doi.org/10.5281/zenodo.25298652" target="_blank" rel="noopener" class="hover:text-[#C84B31]">DOI 2</a>
-      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Mohit Kumar · Built &amp; hosted on GitHub Pages (<code>mohittanvar57-cloud.github.io</code>)
     </div>
   </footer>
 
-  <!-- Interactive Filtering & Clipboard Helpers -->
   <script>
-    function copyText(text, btn, defaultLabel) {
-      navigator.clipboard.writeText(text).then(() => {
-        btn.innerText = 'Copied!';
-        setTimeout(() => {
-          btn.innerText = defaultLabel;
-        }, 1800);
-      });
-    }
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
 
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach((btn) => {
+    filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-
-        filterButtons.forEach((b) => {
-          b.classList.remove('bg-[#1C1B19]', 'text-white');
-          b.classList.add('bg-white', 'border', 'border-[#DCD4C4]', 'text-[#1C1B19]');
-        });
-        btn.classList.remove('bg-white', 'border', 'border-[#DCD4C4]', 'text-[#1C1B19]');
-        btn.classList.add('bg-[#1C1B19]', 'text-white');
-
-        projectCards.forEach((card) => {
-          const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
-            card.style.display = 'flex';
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
           } else {
-            card.style.display = 'none';
+            card.classList.add('hidden');
           }
         });
       });
+    });
+
+    // Copy Portfolio URL
+    const copyBtn = document.getElementById('copyUrlBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('https://mohittanvar57-cloud.github.io');
+        const oldText = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => (copyBtn.textContent = oldText), 1800);
+      } catch (e) {
+        copyBtn.textContent = 'mohittanvar57-cloud.github.io';
+      }
     });
   </script>
 </body>
